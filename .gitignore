@@ -1,0 +1,20 @@
+# Virtual environment
+venv/
+.env/
+
+# Python
+__pycache__/
+*.pyc
+
+# Vector database
+chroma_db/
+
+# Large processed data
+data/documents/
+.env
+__pycache__/
+.pytest_cache/
+data/processed/
+
+# Models
+models/
