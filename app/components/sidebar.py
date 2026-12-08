@@ -9,7 +9,7 @@ def render_sidebar():
         st.markdown("**SYSTEM STATUS**")
         st.markdown('<span class="status">Operational</span>', unsafe_allow_html=True)
         st.markdown(" ")
-        st.caption("Navigation: Knowledge, Analysis, Reports")
+        st.caption("Choose a page from Workspace.")
         if st.button("New session"):
             st.session_state.pop("query_service", None)
             st.session_state.pop("agent_service", None)
