@@ -559,7 +559,7 @@ Configuration values can be overridden through `.env`. The application defaults 
 
 # 👨‍💻 Author
 
-**Kamalisri Bera**
+**Arin Jade Bera**
 
 AI Engineering • Software Engineering • Aerospace Engineering
 
