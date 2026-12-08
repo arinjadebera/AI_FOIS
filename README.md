@@ -426,7 +426,7 @@ AI_FOIS/
 ## Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/AI_FOIS.git
+git clone https://github.com/arinjadebera/AI_FOIS.git
 ```
 
 ---
@@ -444,6 +444,23 @@ cd AI_FOIS
 ```bash
 pip install -r requirements.txt
 ```
+
+## Configure the Environment
+
+Copy the example environment file and update values if needed:
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell, use:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+The defaults use `llama3` as the Ollama model and
+`BAAI/bge-small-en-v1.5` as the embedding model.
 
 ---
 
@@ -565,5 +582,4 @@ This project is released under the **MIT License**.
 * Ollama
 * Ollama model configured through `LLM_MODEL` (default: `llama3`)
 * Streamlit
-#   A I _ F O I S  
- 
+#
