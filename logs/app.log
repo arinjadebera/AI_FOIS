@@ -158,3 +158,128 @@ httpx.ConnectError: [WinError 10061] No connection could be made because the tar
 2026-12-08 11:20:07 | WARNING | AI_FOIS | No relevant documents found for query: unknown
 2026-12-08 11:23:11 | WARNING | AI_FOIS | No relevant documents found for query: unknown
 2026-12-08 11:29:59 | WARNING | AI_FOIS | No relevant documents found for query: unknown
+2026-12-08 17:04:57 | ERROR | AI_FOIS | Engineering agent analysis failed.
+Traceback (most recent call last):
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ramya.DESK-GOLDY.000\Desktop\NIMMI\NewProjects\AI_FOIS\src\services\agent_service.py", line 33, in analyze
+    return self.agent.run(question)
+           ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\ramya.DESK-GOLDY.000\Desktop\NIMMI\NewProjects\AI_FOIS\src\agents\aerospace_agent.py", line 106, in run
+    answer = self.llm.generate(
+        question,
+        context
+    )
+  File "C:\Users\ramya.DESK-GOLDY.000\Desktop\NIMMI\NewProjects\AI_FOIS\src\generation\llm_engine.py", line 73, in generate
+    response = self.llm.invoke(
+        prompt
+    )
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\langchain_core\language_models\llms.py", line 381, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\langchain_core\language_models\llms.py", line 798, in generate_prompt
+    return self.generate(prompt_strings, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\langchain_core\language_models\llms.py", line 1028, in generate
+    return self._generate_helper(
+           ~~~~~~~~~~~~~~~~~~~~~^
+        prompts,
+        ^^^^^^^^
+    ...<3 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\langchain_core\language_models\llms.py", line 824, in _generate_helper
+    self._generate(
+    ~~~~~~~~~~~~~~^
+        prompts,
+        ^^^^^^^^
+    ...<3 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\langchain_ollama\llms.py", line 470, in _generate
+    final_chunk = self._stream_with_aggregation(
+        prompt,
+    ...<3 lines>...
+        **kwargs,
+    )
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\langchain_ollama\llms.py", line 429, in _stream_with_aggregation
+    for stream_resp in self._create_generate_stream(prompt, stop, **kwargs):
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\langchain_ollama\llms.py", line 373, in _create_generate_stream
+    yield from self._client.generate(
+        **self._generate_params(prompt, stop=stop, **kwargs)
+    )
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\ollama\_client.py", line 184, in inner
+    with self._client.stream(*args, **kwargs) as r:
+         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_client.py", line 868, in stream
+    response = self.send(
+        request=request,
+    ...<2 lines>...
+        stream=True,
+    )
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\ramya.DESK-GOLDY.000\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it
